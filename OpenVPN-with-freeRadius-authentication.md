@@ -1,6 +1,7 @@
 ##Installing and setting the server
 ###1- Install OpenVPN
 Installing openvpn is very easy, just type the following command:
+
     apt-get install openvpn
 
 After install, copy example configuration files to the openvpn directory:
