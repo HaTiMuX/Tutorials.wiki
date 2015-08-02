@@ -1,27 +1,35 @@
 ##Installing and setting the server
 ###1- Install OpenVPN
-Installing openvpn is very easy, just type the following command:
+We will install OpenVPN from the existing repositories:
+`#apt-get install openvpn`
 
-    apt-get install openvpn
+Example configuration files are available here:
+`/usr/share/doc/openvpn/examples/sample-config-files/`
 
-After install, copy example configuration files to the openvpn directory:
+The default configuration files are well commented and contain too much detail. I’m going to provide the configuration files of the server and client but you can use the default files if you want to add other options.
 
-`cp -r /usr/share/doc/openvpn/examples/sample-config-files/* /etc/openvpn`
+###2- Generate SSL certificates
+Now, we need to generate the necessary certificates for our VPN communication:
 
-We will use these sample configuration files to set up our server and client configuration later.
+CA Certificate
+`openssl genrsa -out ca.key 1024`
+`openssl req -new -x509 -key ca.key -out ca.crt (must precise a common name)`
 
-Go to /etc/openvpn:
 
-`cd /etc/openvpn`
+Server certificate
+`openssl genrsa -out server.key 1024`
+`openssl req -new -key server.key -out serv_cert_req.csr (must precise a common name)`
+`openssl x509 -req -in serv_cert_req.csr -out server.crt -CA ca.crt -CAkey ca.key -CAcreateserial -CAserial ca.srl`
 
-Uncompress "server.conf.gz" that contains the server configuration file:
 
-`gzip -d server.conf.gz`
+DH Parameters
+`openssl dhparam -out dh1024.pem 1024`
 
-Display the content of "server.conf" to view the sample configuration file of the server:
 
-`cat server.conf`
+User certificate
+`openssl genrsa -out client1.key 1024`
+`openssl req -new -key client1.key -out c1_cert_req.csr (must precise a common name)`
+`openssl x509 -req -in c1_cert_req.csr -out client1.crt -CA ca.crt -CAkey ca.key -CAcreateserial -CAserial ca.srl`
 
-The client configuration file is "client.conf" file:
 
-`cat client.conf`
+The ca certificate, the certificate of the client and its key should be copied in the client side.
