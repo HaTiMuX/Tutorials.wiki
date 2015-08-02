@@ -13,7 +13,7 @@ The default configuration files are well commented and contain too much detail. 
 ###2- Generate SSL certificates
 Now, we need to generate the necessary certificates for our VPN communication:
 
-CA Certificate
+**CA Certificate**
 
 `#openssl genrsa -out ca.key 1024`
 
@@ -44,3 +44,33 @@ User certificate
 
 
 The ca certificate, the certificate of the client and its key should be copied in the client side.
+
+
+
+3. Server configuration
+Here is the server configuration file. I have deleted the unnecessary parts and included just the necessary parameters to set up our VPN server:
+`port 1194`
+`proto udp `
+`dev tun`
+`keepalive 10 120`
+
+`#Here we specify the subnet used for VPN connections`
+`server 10.88.0.0 255.255.255.0`
+
+`#We need to specify the location of the root ca, the server ca and its key and the dh parameter file.`
+`#I created the files in the same location of the config file. So, I don’t need to specify the full path.`
+`ca ca.crt`
+`cert server.crt`
+`key server.key  `
+`dh dh1024.pem`
+
+`#Cryptographic parameters`
+`#These parameters must be the same in both server and client`
+`cipher AES-256-CBC`
+`auth SHA1`
+
+`persist-key`
+`persist-tun`
+
+`verb 3`
+`;mute 20`
