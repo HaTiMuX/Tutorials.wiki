@@ -16,27 +16,27 @@ Now, we need to generate the necessary certificates for our VPN communication:
 **CA Certificate**
 ```
 #openssl genrsa -out ca.key 1024
-#openssl req -new -x509 -key ca.key -out ca.crt (must precise a common name)
+#openssl req -new -x509 -key ca.key -out ca.crt (You must precise a common name)
 ```
 
 
-Server certificate
+**Server certificate**
 ```
 #openssl genrsa -out server.key 1024
-#openssl req -new -key server.key -out serv_cert_req.csr (must precise a common name)
+#openssl req -new -key server.key -out serv_cert_req.csr (You must precise a common name)
 #openssl x509 -req -in serv_cert_req.csr -out server.crt -CA ca.crt -CAkey ca.key -CAcreateserial -CAserial ca.srl
 ```
 
-DH Parameters
+**DH Parameters**
 
 `#openssl dhparam -out dh1024.pem 1024`
 
 
-User certificate
+**User certificate**
 
 ```
 #openssl genrsa -out client1.key 1024
-#openssl req -new -key client1.key -out c1_cert_req.csr (must precise a common name)
+#openssl req -new -key client1.key -out c1_cert_req.csr (You must precise a common name)
 #openssl x509 -req -in c1_cert_req.csr -out client1.crt -CA ca.crt -CAkey ca.key -CAcreateserial -CAserial ca.srl
 ```
 
