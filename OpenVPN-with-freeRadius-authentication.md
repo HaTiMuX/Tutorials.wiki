@@ -271,3 +271,6 @@ plugin /usr/lib/openvpn/radiusplugin.so /etc/openvpn/radiusplugin.cnf
 ```
 
 Finally, we are ready to authenticate using our radius server.
+
+
+###4- Testing
