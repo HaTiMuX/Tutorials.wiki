@@ -1,10 +1,11 @@
-##Installing and setting the server
-OpenVPN with freeRadius authentication
+##Introduction
+Openvpn is a network tool that allows users to connect remotly to a private network. 
 
-Openvpn is a network tool that allows users to connect remotly to a private network. Freeradius is an implementation of the RADIUS protocol which is  
-used for centralized authentication, authorisation and accounting.
+Freeradius is an implementation of the RADIUS protocol which is used for centralized authentication, authorisation and accounting.
 
 In this tutorial we will cover how to setup an openvpn server and use freeradius to authenticate openvpn users. 
+
+##Installing and setting the server
 
 ###1- Install OpenVPN
 We will install OpenVPN from the existing repositories:
